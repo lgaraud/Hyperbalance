@@ -24,12 +24,27 @@ Weekly rebalance bot for Hyperliquid spot balances. It targets a 50/50 split by 
 - `PRICE_DECIMALS` (default "6")
 - `DRY_RUN` ("true" to log without trading)
 
+3) Local environment:
+- Copy `.env` values and fill in your secrets.
+- Export them before running:
+
+```sh
+set -a
+source .env
+set +a
+```
+
 ## Local run
 
 ```sh
 npm install
 npm run rebalance
 ```
+
+## GitHub dry run
+
+- Set the Actions variable `DRY_RUN` to `"true"` in Settings -> Secrets and variables -> Actions.
+- Use "Run workflow" on the "Weekly Rebalance" workflow to execute a dry run on GitHub.
 
 ## Notes
 
