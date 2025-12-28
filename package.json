@@ -1,0 +1,16 @@
+{
+  "name": "tradeludo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rebalance": "node src/rebalance.js"
+  },
+  "dependencies": {
+    "@nktkas/hyperliquid": "^0.12.0",
+    "viem": "^2.21.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,36 @@
+name: Weekly Rebalance
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  rebalance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install --omit=dev
+
+      - name: Run rebalance
+        env:
+          HYPERLIQUID_PRIVATE_KEY: ${{ secrets.HYPERLIQUID_PRIVATE_KEY }}
+          HYPERLIQUID_ADDRESS: ${{ secrets.HYPERLIQUID_ADDRESS }}
+          HYPERLIQUID_IS_TESTNET: ${{ vars.HYPERLIQUID_IS_TESTNET }}
+          HYPERLIQUID_API_URL: ${{ vars.HYPERLIQUID_API_URL }}
+          HYPE_SYMBOL: ${{ vars.HYPE_SYMBOL }}
+          USDC_SYMBOL: ${{ vars.USDC_SYMBOL }}
+          MIN_TRADE_USDC: ${{ vars.MIN_TRADE_USDC }}
+          SLIPPAGE_BPS: ${{ vars.SLIPPAGE_BPS }}
+          PRICE_DECIMALS: ${{ vars.PRICE_DECIMALS }}
+          DRY_RUN: ${{ vars.DRY_RUN }}
+        run: npm run rebalance
